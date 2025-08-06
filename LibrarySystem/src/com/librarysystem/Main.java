@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to the Library System!");
-        Library library = new Library();
+        Library library = new Library(5); // Set library capacity to 5
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
@@ -31,14 +31,22 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    System.out.print("Enter title: ");
-                    String title = scanner.nextLine();
-                    System.out.print("Enter author: ");
-                    String author = scanner.nextLine();
-                    System.out.print("Enter ISBN: ");
-                    String isbn = scanner.nextLine();
-                    library.addBook(new Book(title, author, isbn));
-                    System.out.println("Book added successfully.");
+                    if (library.getBookCount() >= library.getCapacity()) {
+                        System.out.println("The library is full. Cannot add more books.");
+                    } else {
+                        System.out.print("Enter title: ");
+                        String title = scanner.nextLine();
+                        System.out.print("Enter author: ");
+                        String author = scanner.nextLine();
+                        System.out.print("Enter ISBN: ");
+                        String isbn = scanner.nextLine();
+                        if (!library.addBook(new Book(title, author, isbn))) {
+                            // This case should not be reached due to the check above, but it's good practice
+                            System.out.println("Failed to add book. The library might be full.");
+                        } else {
+                            System.out.println("Book added successfully.");
+                        }
+                    }
                     break;
                 case 2:
                     library.displayBooks();
