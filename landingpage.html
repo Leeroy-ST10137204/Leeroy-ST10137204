@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Millions of Pros | SkillBuild</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b002b 0%, #1a0042 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #a24aff;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            color: #a24aff;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-link:hover {
+            color: #a24aff;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a24aff;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid #a24aff;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: rgba(162, 74, 255, 0.1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-signup {
+            background: linear-gradient(90deg, #a24aff, #3f7fff);
+            border: none;
+            color: white;
+        }
+
+        .btn-signup:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #a24aff, #3f7fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #d0c6ff;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 1rem;
+            padding-left: 60px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a24aff;
+            font-size: 1.2rem;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .category {
+            background: rgba(26, 0, 66, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(162, 74, 255, 0.2);
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(162, 74, 255, 0.2);
+        }
+
+        .category h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #a24aff;
+            display: flex;
+            align-items: center;
+        }
+
+        .category h2 i {
+            margin-right: 12px;
+            font-size: 1.8rem;
+        }
+
+        .category ul {
+            list-style: none;
+        }
+
+        .category li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .category li:last-child {
+            border-bottom: none;
+        }
+
+        .category li i {
+            margin-right: 12px;
+            color: #3f7fff;
+            font-size: 0.9rem;
+        }
+
+        /* Hire Section Styles */
+        .hire-section {
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .hire-header {
+            background: linear-gradient(135deg, #1a0042 0%, #2a0066 100%);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(162, 74, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .hire-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #a24aff, #3f7fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hire-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #d0c6ff;
+        }
+
+        .hire-btn {
+            background: linear-gradient(90deg, #a24aff, #3f7fff);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hire-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(162, 74, 255, 0.4);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .step {
+            background: rgba(26, 0, 66, 0.6);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(162, 74, 255, 0.2);
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(162, 74, 255, 0.2);
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #a24aff;
+        }
+
+        .step p {
+            color: #d0c6ff;
+            line-height: 1.6;
+        }
+
+        .testimonial {
+            background: rgba(26, 0, 66, 0.6);
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(162, 74, 255, 0.2);
+        }
+
+        .testimonial blockquote {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .testimonial cite {
+            color: #a24aff;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: rgba(26, 0, 66, 0.6);
+            padding: 25px;
+            border-radius: 12px;
+            min-width: 180px;
+            border: 1px solid rgba(162, 74, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #a24aff, #3f7fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #d0c6ff;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #d0c6ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #a24aff;
+        }
+
+        .copyright {
+            color: #a29bb3;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hire-header h2 {
+                font-size: 2rem;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                flex-wrap: wrap;
+            }
+
+            .category {
+                padding: 20px;
+            }
+
+            .testimonial {
+                padding: 2rem;
+            }
+
+            .testimonial blockquote {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hire-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+.btn {
+    width: 100%;
+    text-align: center;
+}
+
+.footer-links {
+    flex-direction: column;
+    gap: 15px;
+}
+
+.hire-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <a href="index.html" class="logo-link">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <span>SkillBuild</span>
+            </div>
+        </a>
+        <div class="auth-buttons">
+            <a href="SkillsBuild.html" class="btn btn-login">Log In</a>
+            <a href="SkillsBuildingRegister.html" class="btn btn-signup">Sign Up</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>SkillBuild Helping where we can</h1>
+        <p>Find the perfect professional for your project from our global community.</p>
+    </section>
+
+    <div class="categories">
+        <div class="category">
+            <h2><i class="fas fa-laptop-code"></i> Development & IT</h2>
+            <ul>
+                <li><i class="fas fa-chevron-right"></i> Web Development</li>
+                <li><i class="fas fa-chevron-right"></i> Mobile App Development</li>
+                <li><i class="fas fa-chevron-right"></i> DevOps & Cloud Solutions</li>
+                <li><i class="fas fa-chevron-right"></i> E-commerce Development</li>
+                <li><i class="fas fa-chevron-right"></i> QA & Testing</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-paint-brush"></i> Design & Creative</h2>
+            <ul>
+                <li><i class="fas fa-chevron-right"></i> UI/UX Design</li>
+                <li><i class="fas fa-chevron-right"></i> Graphic Design</li>
+                <li><i class="fas fa-chevron-right"></i> Brand Identity & Logo</li>
+                <li><i class="fas fa-chevron-right"></i> Illustration</li>
+                <li><i class="fas fa-chevron-right"></i> Video Production</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-brain"></i> AI Services</h2>
+            <ul>
+                <li><i class="fas fa-chevron-right"></i> Machine Learning</li>
+                <li><i class="fas fa-chevron-right"></i> AI Chatbot Development</li>
+                <li><i class="fas fa-chevron-right"></i> Data Science & Analytics</li>
+                <li><i class="fas fa-chevron-right"></i> Computer Vision</li>
+                <li><i class="fas fa-chevron-right"></i> Natural Language Processing</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-chart-line"></i> Sales & Marketing</h2>
+            <ul>
+                <li><i class="fas fa-chevron-right"></i> Digital Marketing</li>
+                <li><i class="fas fa-chevron-right"></i> SEO Services</li>
+                <li><i class="fas fa-chevron-right"></i> Social Media Marketing</li>
+                <li><i class="fas fa-chevron-right"></i> Content Marketing</li>
+                <li><i class="fas fa-chevron-right"></i> Email Marketing</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-pencil-alt"></i> Writing & Translation</h2>
+            <ul>
+                <li><i class="fas fa-chevron-right"></i> Content Writing</li>
+                <li><i class="fas fa-chevron-right"></i> Copywriting</li>
+                <li><i class="fas fa-chevron-right"></i> Technical Writing</li>
+                <li><i class="fas fa-chevron-right"></i> Translation Services</li>
+                <li><i class="fas fa-chevron-right"></i> Proofreading & Editing</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-headset"></i> Admin & Support</h2>
+            <ul>
+                <li><i class="fas fa-chevron-right"></i> Virtual Assistance</li>
+                <li><i class="fas fa-chevron-right"></i> Customer Support</li>
+                <li><i class="fas fa-chevron-right"></i> Data Entry</li>
+                <li><i class="fas fa-chevron-right"></i> Project Management</li>
+                <li><i class="fas fa-chevron-right"></i> Business Consulting</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hire Freelancers Section -->
+    <section class="hire-section">
+        <div class="hire-header">
+            <h2>Hire Freelancers Your Way</h2>
+            <p>Start connecting with freelance talent today</p>
+            <button class="hire-btn" onclick="startHiring('getstarted.html')">Get Started</button>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <h3>1. Post a job</h3>
+                <p>Tell us what you need. Provide as many details as possible, but don't worry about getting it perfect.</p>
+            </div>
+            <div class="step">
+                <h3>2. Talent comes to you</h3>
+                <p>Get qualified proposals within 24 hours. Compare bids, reviews, and prior work. Interview favorites and hire the best fit.</p>
+            </div>
+            <div class="step">
+                <h3>3. Collaborate easily</h3>
+                <p>Use SkillBuild to chat or video call, share files, and track project milestones from your desktop or mobile.</p>
+            </div>
+            <div class="step">
+                <h3>4. Payment simplified</h3>
+                <p>Receive invoices and make payments through SkillBuild. Only pay for work you authorize.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apply to Companies Section -->
+    <section class="hire-section">
+        <div class="hire-header">
+            <h2>Apply to Companies</h2>
+            <p>Connect with Companies</p>
+            <button class="hire-btn" onclick="startHiring('getstarted.html')">Get Started</button>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <h3>1. Post a job</h3>
+                <p>Tell us what you need. Provide as many details as possible, but don't worry about getting it perfect.</p>
+            </div>
+            <div class="step">
+                <h3>2. Talent comes to you</h3>
+                <p>Get qualified proposals within 24 hours. Compare bids, reviews, and prior work. Interview favorites and hire the best fit.</p>
+            </div>
+            <div class="step">
+                <h3>3. Collaborate easily</h3>
+                <p>Use SkillBuild to chat or video call, share files, and track project milestones from your desktop or mobile.</p>
+            </div>
+            <div class="step">
+                <h3>4. Payment simplified</h3>
+                <p>Receive invoices and make payments through SkillBuild. Only pay for work you authorize.</p>
+            </div>
+        </div>
+
+        <div class="testimonial">
+            <blockquote>
+                "One of the greatest advantages of utilizing freelancers is finding a great variety of talent with different skills and bringing on new talent quickly as our needs change."
+            </blockquote>
+            <cite>— Carol Taylor, Director of Content Experience at Microsoft</cite>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="copyright">
+            &copy; 2025 SkillBuild.
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Add animation to category boxes on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+        const categories = document.querySelectorAll('.category');
+        const steps = document.querySelectorAll('.step');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        categories.forEach(category => {
+            category.style.opacity = 0;
+            category.style.transform = 'translateY(20px)';
+            category.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(category);
+        });
+
+        steps.forEach(step => {
+            step.style.opacity = 0;
+            step.style.transform = 'translateY(20px)';
+            step.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(step);
+        });
+    });
+
+    function startHiring(url) {
+        alert("Let's get started hiring top freelance talent!");
+        // Uncomment the next line to actually redirect to the page
+        // window.location.href = url;
+    }
+</script>
+
+</body>
+</html>

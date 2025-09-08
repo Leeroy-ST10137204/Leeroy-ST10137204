@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join SkillBuild</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="landingpage.html" class="logo-link">
+                <div class="logo">
+                    <i class="fas fa-gem"></i>
+                    <span>SkillBuild</span>
+                </div>
+
+  <div class="container">
+    <h1>Join as a client or freelancer</h1>
+    <div class="options">
+      <div class="option" onclick="selectRole('client')" id="client">
+        <div class="icon">💼</div>
+        <p>I'm a client, hiring for a project</p>
+      </div>
+      <div class="option" onclick="selectRole('freelancer')" id="freelancer">
+        <div class="icon">🔍</div>
+        <p>I'm a freelancer, looking for work</p>
+      </div>
+    </div>
+    <button id="createBtn" disabled>Create Account</button>
+    <p class="login-link">
+      Already have an account? <a href="SkillsBuild.html">Log In</a>
+    </p>
+  </div>
+
+  <script>
+    let selectedRole = null;
+
+    function selectRole(role) {
+      selectedRole = role;
+
+      document.getElementById('client').classList.remove('selected');
+      document.getElementById('freelancer').classList.remove('selected');
+
+      document.getElementById(role).classList.add('selected');
+
+      const btn = document.getElementById('createBtn');
+      btn.disabled = false;
+      btn.classList.add('enabled');
+    }
+
+    // Add functionality to the Create Account button
+    document.getElementById('createBtn').addEventListener('click', function() {
+      if (selectedRole) {
+        if (selectedRole === 'client') {
+          window.location.href = 'SkillsBuildingRegister.html?type=client';
+        } else if (selectedRole === 'freelancer') {
+          window.location.href = 'SkillsBuildingRegister.html?type=freelancer';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

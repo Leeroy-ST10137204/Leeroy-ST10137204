@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>SkillBuild - Register</title>
+  <style>
+    /* ===== General Styles ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #0b002b;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .logo {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #a24aff;
+      display: flex;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .logo i {
+      margin-right: 10px;
+    }
+
+    .container {
+      display: flex;
+      width: 90%;
+      max-width: 1000px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ===== Left Section ===== */
+    .left {
+      width: 45%;
+      text-align: center;
+    }
+
+    .left h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .left p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .left button {
+      padding: 10px 25px;
+      background-color: #432f8e;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .left button:hover {
+      background-color: #614dbf;
+    }
+
+    .left .adventure {
+      margin-top: 5rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .left .adventure span {
+      color: #a24aff;
+    }
+
+    /* ===== Right Section ===== */
+    .right {
+      width: 45%;
+      background: #130042;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0px 0px 10px rgba(162, 74, 255, 0.3);
+    }
+
+    .right h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .right label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #1a094d;
+      color: white;
+      font-size: 1rem;
+    }
+
+    /* Combo box styles */
+    .user-type-select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #1a094d;
+      color: white;
+      font-size: 1rem;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+    }
+
+    .signup-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #a24aff, #3f7fff);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .signup-btn:hover {
+      opacity: 0.9;
+    }
+
+    .terms {
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .terms a {
+      color: #a24aff;
+      text-decoration: none;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .logo {
+        left: 20px;
+        top: 20px;
+        font-size: 22px;
+      }
+      .left, .right {
+        width: 100%;
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="landingpage.html" class="logo-link">
+    <div class="logo">
+      <i class="fas fa-gem"></i>
+      <span>SkillBuild</span>
+    </div>
+  </a> <!-- ✅ properly closed -->
+
+  <div class="container">
+    <!-- Left Section -->
+    <div class="left">
+      <h1>Hello! Welcome to <br> SkillBuild.</h1>
+      <p>Already have an account? <strong>Log In here</strong></p>
+      <a href="SkillsBuild.html"><button type="button">Log In</button></a>
+      <button id="createBtn" disabled>Create Account</button>
+      <p class="adventure">SIGN UP INTO YOUR <span>ADVENTURE!</span></p>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right">
+      <h2>Register</h2>
+      <form id="registerForm" onsubmit="register(event)">
+        <label for="username">Sign up with email address</label>
+        <input type="text" id="username" class="input-box" placeholder="Username">
+        <input type="email" id="email" class="input-box" placeholder="Yourname@gmail.com">
+
+        <select id="userType" class="user-type-select">
+          <option value="" disabled selected>Select Account Type</option>
+          <option value="business">Business</option>
+          <option value="freelancer">Freelancer</option>
+        </select>
+
+        <input type="password" id="password" class="input-box" placeholder="Enter Your Password">
+
+        <button type="submit" class="signup-btn">Sign Up</button>
+      </form>
+
+      <p class="terms">
+        By registering you agree to our <a href="#">Terms and Conditions</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function register(event) {
+      event.preventDefault(); // ✅ prevents page reload
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const userType = document.getElementById("userType").value;
+      const password = document.getElementById("password").value;
+
+      if (!username || !email || !userType || !password) {
+        alert("⚠️ Please fill in all fields!");
+        return;
+      }
+
+      alert("✅ Registration successful (demo). Welcome, " + username + "! Account type: " + userType);
+    }
+  </script>
+</body>
+</html>
