@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Sentiment Analysis System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Java Sentiment Analysis System</h1>
+    </header>
+    <main>
+        <section id="about">
+            <h2>About the Project</h2>
+            <p>This is a simple but powerful Java-based sentiment analysis system. It can analyze customer reviews from a text file and determine whether the sentiment is positive, negative, or neutral. It also provides a confidence score for each analysis.</p>
+        </section>
+        <section id="features">
+            <h2>Features</h2>
+            <ul>
+                <li>Analyzes text to determine sentiment (Positive, Negative, Neutral).</li>
+                <li>Provides a confidence score for each analysis.</li>
+                <li>Reads reviews from a text file for batch processing.</li>
+                <li>Built with Java and Maven for easy setup and execution.</li>
+                <li>Uses the robust and well-established Stanford CoreNLP library.</li>
+            </ul>
+        </section>
+        <section id="usage">
+            <h2>How to Use</h2>
+            <p>To use the sentiment analysis system, you will need to have Java and Maven installed on your system.</p>
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>Java 8 or higher</li>
+                <li>Apache Maven</li>
+            </ul>
+            <h3>Running the Application</h3>
+            <p>1. Clone the repository or download the source code.</p>
+            <p>2. Create a file named <code>reviews.txt</code> in the root of the project, with each line containing a review you want to analyze.</p>
+            <p>3. Open a terminal or command prompt in the root of the project and run the following command to build the project and run the tests:</p>
+            <pre><code>mvn clean install</code></pre>
+            <p>4. To run the application, use the following command:</p>
+            <pre><code>mvn exec:java -Dexec.mainClass="com.example.sentiment.Main"</code></pre>
+            <p>The application will then process the <code>reviews.txt</code> file and print the sentiment analysis for each review to the console.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Sentiment Analysis System</p>
+    </footer>
+</body>
+</html>
