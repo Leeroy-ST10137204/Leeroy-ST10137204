@@ -1,0 +1,23 @@
+{
+  "name": "diamond-boutique",
+  "version": "1.0.0",
+  "description": "Website for Diamond Boutique - Nail and Makeup Technician",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "nail",
+    "makeup",
+    "boutique",
+    "beauty"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "nodemailer": "^6.9.7"
+  }
+}
