@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Boutique - Nail & Makeup Technician</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>💎 Diamond Boutique</h1>
+        <nav>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Expert Nail & Makeup Services</h2>
+                <p>Enhance your natural beauty with our professional touch.</p>
+            </div>
+        </section>
+
+        <section id="services">
+            <h3>Our Services</h3>
+            <div class="services-container">
+                <div class="service-card">
+                    <h4>Nail Art</h4>
+                    <p>Custom designs and treatments to make your nails stand out.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Makeup</h4>
+                    <p>Professional makeup for weddings, events, and more.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h3>Gallery</h3>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1604654894610-df490c81726a?auto=format&fit=crop&w=800&q=80" alt="Nail Art 1">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80" alt="Makeup 1">
+                <img src="https://images.unsplash.com/photo-1600232943169-3fe49a6f4071?auto=format&fit=crop&w=800&q=80" alt="Nail Art 2">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80" alt="Makeup 2">
+            </div>
+        </section>
+
+        <section id="contact">
+            <h3>Contact Us</h3>
+            <form id="contact-form">
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+                <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <div id="form-response"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Diamond Boutique. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
